@@ -12,7 +12,6 @@ interface Package {
   title: string
   level: string
   components: string
-  price: string
   badge?: string
 }
 
@@ -78,23 +77,27 @@ const packages: Package[] = [
   {
     title: 'Paket Penjurusan Sekolah',
     level: 'SMA',
-    components: 'IQ, minat bakat, gaya belajar',
-    price: '100.000'
+    components: 'IQ, minat bakat, gaya belajar'
   },
   {
     title: 'Paket Penjurusan Plus Kepribadian',
     level: 'SMA',
     components: 'IQ, kepribadian, minat bakat, gaya belajar',
-    price: '120.000',
     badge: 'POPULER'
   },
   {
     title: 'Paket Penjurusan & Arah Studi Lanjut',
     level: 'SMA Kelas Akhir',
-    components: 'IQ, kepribadian, minat bakat, gaya belajar, proyeksi studi',
-    price: '150.000'
+    components: 'IQ, kepribadian, minat bakat, gaya belajar, proyeksi studi'
   }
 ]
+
+const WA_NUMBER = '6281223275646'
+
+const waLink = (packageTitle: string) =>
+  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+    `Halo Ordinat, saya ingin menanyakan harga ${packageTitle}.`
+  )}`
 
 </script>
 
@@ -176,7 +179,7 @@ const packages: Package[] = [
     <section class="py-14 sm:py-16 lg:py-24 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10 lg:mb-12">
-          <span class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-600">Harga</span>
+          <span class="text-sm font-semibold uppercase tracking-[0.2em] text-accent-600">Paket</span>
           <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-ink leading-tight mt-3 mb-4">
             Paket Layanan
           </h2>
@@ -186,7 +189,7 @@ const packages: Package[] = [
         </div>
 
         <div class="grid md:grid-cols-3 gap-5 lg:gap-6 max-w-6xl mx-auto">
-          <div v-for="(pkg, index) in packages" :key="index" class="relative bg-paper rounded-2xl p-6 lg:p-8 border-2 border-paper-300 hover:border-primary-500 hover:shadow-lg transition-all duration-300">
+          <div v-for="(pkg, index) in packages" :key="index" class="relative flex flex-col bg-paper rounded-2xl p-6 lg:p-8 border-2 border-paper-300 hover:border-primary-500 hover:shadow-lg transition-all duration-300">
             <div v-if="pkg.badge" class="absolute top-0 right-0 bg-accent-500 text-white text-xs font-bold px-4 py-1 rounded-bl-xl rounded-tr-2xl">
               {{ pkg.badge }}
             </div>
@@ -201,18 +204,30 @@ const packages: Package[] = [
               <p class="text-sm lg:text-base text-ink font-medium">{{ pkg.components }}</p>
             </div>
 
-            <div class="pt-6 border-t border-paper-300">
-              <div class="font-display text-3xl lg:text-4xl font-semibold text-ink mb-1">
-                Rp {{ pkg.price }}
-              </div>
-              <p class="text-xs lg:text-sm text-ink-soft">per siswa</p>
+            <div class="mt-auto pt-6 border-t border-paper-300">
+              <a
+                :href="waLink(pkg.title)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center gap-2 px-5 py-3 bg-green-600 text-white font-semibold rounded-full hover:bg-green-700 transition-all shadow-sm active:scale-[0.98] text-sm lg:text-base"
+              >
+                <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  />
+                </svg>
+                Hubungi via WhatsApp
+              </a>
             </div>
           </div>
         </div>
 
         <div class="mt-8 lg:mt-12 text-center">
           <p class="text-sm lg:text-base text-ink-soft">
-            * Harga dapat disesuaikan untuk pemesanan dalam jumlah besar atau program khusus sekolah.
+            * Hubungi kami untuk informasi harga, termasuk pemesanan dalam jumlah besar atau program khusus sekolah.
           </p>
         </div>
       </div>
